@@ -3,35 +3,31 @@
     "name": "整理海报墙",
     "description": "TransferWall 整理海报墙：在主界面整理分组显示转移记录海报墙，支持删除整理记录、源文件和媒体库文件，可按海报聚合批量清理。",
     "labels": "整理,海报墙,文件清理",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "icon": "https://raw.githubusercontent.com/x327561887/MoviePilot-Plugins/main/icons/transferwall.png",
     "author": "x327561887",
     "level": 1,
     "v3": false,
     "release": false,
     "history": {
+      "v1.0.3": "详情页记录新增资源大小显示，支持按刮削时间、名称、大小排序（可切换升降序）",
       "v1.0.2": "插件名称精简为「整理海报墙」；海报统一走宿主图片代理，加载失败时显示标题占位不再灰屏",
       "v1.0.1": "修复相对路径海报显示灰色占位图的问题，自动走 MoviePilot 图片代理补全；修复插件图标在图片代理白名单下不显示的问题",
       "v1.0.0": "初始版本：整理记录聚合海报墙，支持记录/源文件/媒体库文件删除；按季分类与勾选批量删除；亮绿色勾选框；自定义 LOGO"
     }
   },
-  "BatchRename": {
-    "name": "批量改名",
-    "description": "配置页填目录与扩展名；详情页起始集作为改名锚点，小于它的文件标记不匹配，其余从修改集数起累加，勾选后批量改名。",
-    "labels": "整理,批量改名,文件重命名",
-    "version": "1.4.0",
-    "icon": "https://raw.githubusercontent.com/x327561887/MoviePilot-Plugins/main/plugins.v2/batchrename/icon.png",
+  "HostsUrl": {
+    "name": "远程Hosts",
+    "description": "定时从远程URL拉取hosts并写入系统，支持手动更新。",
+    "labels": "工具,网络",
+    "version": "1.0.0",
+    "icon": "https://raw.githubusercontent.com/x327561887/MoviePilot-Plugins/main/plugins/v2/HostsUrl/hosts.png",
     "author": "x327561887",
     "level": 1,
     "v3": false,
     "release": false,
     "history": {
-      "v1.4.0": "起始集号改为改名起点锚点：目录中须存在该集号否则全部不匹配；集号小于起始集的标记不匹配且不参与（不可勾选），其余从修改集数起累加，如起始68/修改100时 E67不匹配、E68→E100、E69→E101。",
-      "v1.3.0": "修复「修改目录设置」按钮跳转（改用 switch 事件）；默认值恢复为 /media 与 mp4,mkv,srt,ass；改名逻辑改为整体平移（新增修改集数，新集号=原集号+修改集数−起始集号），如 E01→E67。",
-      "v1.2.1": "名称简化为「批量改名」；修复 toastText 报错；起始集默认 01；所有文件可勾选；目录默认 /mdeia；扩展名默认 MP4, MKV, SRT, ASS。",
-      "v1.2.0": "改用 Vue 联邦模块界面，与原型一致。",
-      "v1.1.0": "配置页填目录/扩展名/季号/起始集；详情页逐行选择；新增图标。",
-      "v1.0.0": "初始版本：顺序重编号、预览、执行、失败回滚与一键恢复。"
+      "v1.0.0": "初始版本"
     }
   }
 }
