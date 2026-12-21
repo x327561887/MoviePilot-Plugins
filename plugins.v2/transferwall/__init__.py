@@ -46,7 +46,7 @@ class TransferWall(_PluginBase):
     plugin_name = "整理海报墙"
     plugin_desc = "TransferWall 整理海报墙：在「整理」中显示转移记录海报墙，可删除记录、源文件与媒体库文件。"
     plugin_icon = "https://raw.githubusercontent.com/x327561887/MoviePilot-Plugins/main/icons/transferwall.png"
-    plugin_version = "1.0.2"
+    plugin_version = "1.0.3"
     plugin_author = "x327561887"
     author_url = "https://github.com/x327561887"
     plugin_config_prefix = "transferwall_"
@@ -229,6 +229,17 @@ class TransferWall(_PluginBase):
         data["src_fileitem"] = data.get("src_fileitem") if isinstance(data.get("src_fileitem"), dict) else {}
         data["dest_fileitem"] = data.get("dest_fileitem") if isinstance(data.get("dest_fileitem"), dict) else {}
         data["files"] = data.get("files") if isinstance(data.get("files"), list) else []
+
+        # 资源大小（字节）：优先源文件，其次媒体库文件；供前端展示与按大小排序。
+        size_value = (
+            data["src_fileitem"].get("size")
+            or data["dest_fileitem"].get("size")
+            or 0
+        )
+        try:
+            data["size_bytes"] = int(size_value)
+        except (TypeError, ValueError):
+            data["size_bytes"] = 0
 
         # 海报 URL 规范化：对齐 MoviePilot V2 官方 getHistoryPosterUrl 逻辑。
         # 相对路径（如 /xx.jpg、posters/xx.jpg）浏览器无法直接加载，需交给
